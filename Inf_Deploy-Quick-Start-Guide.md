@@ -1,4 +1,4 @@
-For a screencast walkthrough of these steps, go to [OpenDelivery Platform Quick Start Guide](http://youtu.be/z9VkLlzz8RU)
+For a screencast walkthrough of these steps, go to [Inf_Deploy Platform Quick Start Guide](http://youtu.be/z9VkLlzz8RU)
 
 ### Step 1: Sign up for AWS CloudFormation
 * Go to [AWS CloudFormation](http://aws.amazon.com/cloudformation/) and click the **Sign up now** button. You will then need to follow the wizard and it will setup the AWS cloudformation service. **NOTE: You will be charged  AWS fees for use of any AWS resources.** 
@@ -24,17 +24,17 @@ For a screencast walkthrough of these steps, go to [OpenDelivery Platform Quick 
 ## Step 4: Install Git on your local system
 * Follow this [guide](http://git-scm.com/book/en/Getting-Started-Installing-Git) to setup git on your local system.
 
-## Step 5: Forking and Cloning OpenDelivery to your local system
-* Fork the [opendelivery_platform](https://github.com/stelligent/opendelivery_platform) and [opendelivery_jenkins](https://github.com/stelligent/opendelivery_jenkins) repos to your account
-* Clone the platform repo to your local system: `git clone https://github.com/stelligent/opendelivery_platform.git`
-* Clone the jenkins repo to your local system: `git clone https://github.com/stelligent/opendelivery_jenkins.git`
+## Step 5: Forking and Cloning Inf_Deploy to your local system
+* Fork the [Inf_Deploy](https://github.com/sqerison/Inf_deploy) and [inf_deploy_jenkins](https://github.com/sqerison/inf_deploy_jenkins) repos to your account
+* Clone the system repo to your local system: `git clone https://github.com/sqerison/Inf_deploy.git`
+* Clone the jenkins repo to your local system: `git clone https://github.com/sqerison/inf_deploy_jenkins.git`
 
 ## Step 6: Push Chef cookbooks and roles into Hosted Chef
-* Use knife to push the chef cookbooks from `opendelivery_platform/chef/` up to Hosted Chef.
-* `cd opendelivery_platform/chef/cookbooks && knife cookbook upload *`
+* Use knife to push the chef cookbooks from `Inf_deploy/chef/` up to Hosted Chef.
+* `cd Inf_deploy/chef/cookbooks && knife cookbook upload *`
 
 ### Step 7: Create a S3 bucket
-* Run this [template](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#cstack=sn~PlatformSetup|turl~https://s3.amazonaws.com/OpenDelivery/templates/jenkins.linux.template) from the CloudFormation console and walk through the CloudFormation wizard. The parameters and usage instructions are described below.
+* Run this [template](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#cstack=sn~PlatformSetup|turl~https://s3-us-west-2.amazonaws.com/inf-deploy/templates/jenkins.linux.template) from the CloudFormation console and walk through the CloudFormation wizard. The parameters and usage instructions are described below.
 
 * After the CloudFormation stack has completed, click the stack and navigate to the **Outputs** tab. Make a note of the **Value** for **BucketName** as you will need it in a future step.
 
@@ -47,7 +47,7 @@ For a screencast walkthrough of these steps, go to [OpenDelivery Platform Quick 
 
 Run the `jenkins.linux.template` template.
 
-* Run this [template](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#cstack=sn~PlatformSetup|turl~https://s3.amazonaws.com/OpenDelivery/templates/jenkins.linux.template) from the CloudFormation console and walk through the CloudFormation wizard. The parameters and usage instructions are described below.
+* Run this [template](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#cstack=sn~PlatformSetup|turl~https://s3-us-west-2.amazonaws.com/inf-deploy/templates/jenkins.linux.template) from the CloudFormation console and walk through the CloudFormation wizard. The parameters and usage instructions are described below.
 
 **Parameter:** S3Bucket<br />
 **What do you enter:** The **value** for **BucketName** from the CloudFormation stack created in Step #3.<br />
@@ -56,47 +56,47 @@ Run the `jenkins.linux.template` template.
 
 **Parameter:** GithubUsername<br />
 **What do you enter:** Your GitHub Username<br />
-**Purpose:** The CloudFormation stack uses your GitHub account to do a `git clone` of your forked OpenDelivery git repository you<br />
-**Examples:** `aws@stelligent.com`, `stelligent`, `examplegithubusername`<br />
+**Purpose:** The CloudFormation stack uses your GitHub account to do a `git clone` of your forked Inf_Deploy git repository you<br />
+**Examples:** `aws@gmail.com`, `stelligent`, `examplegithubusername`<br />
 
 **Parameter:** ChefOrganization<br />
 **What do you enter:** The name of your Hosted Chef organization<br />
-**Purpose:** OpenDelivery will connect to your hosted chef to provision your environment.<br />
-**Examples:** `stelligent`, `opendelivery` whatever you named your organization for Hosted Chef<br />
+**Purpose:** Inf_Deploy will connect to your hosted chef to provision your environment.<br />
+**Examples:** `cloud`, `inf_deploy` whatever you named your organization for Hosted Chef<br />
 
 **Parameter:** JenkinsBranch<br />
-**What do you enter:** The name of the GitHub branch of your opendelivery_jenkins git repository to use. If this is your first time running OpenDelivery, leave it as `master`<br />
-**Purpose:** Opendelivery will create a Jenkins environment using the code in the specified branch<br />
+**What do you enter:** The name of the GitHub branch of your inf_deploy_jenkins git repository to use. If this is your first time running inf_deploy, leave it as `master`<br />
+**Purpose:** inf_deploy will create a Jenkins environment using the code in the specified branch<br />
 **Examples:** `master`, `dev`<br />
 
 **Parameter:** JenkinsBranch<br />
-**What do you enter:** The GitHub branch of your opendelivery_jenkins git repository to use. If this is your first time running OpenDelivery, leave it as `master`<br />
-**Purpose:** Opendelivery will create a Jenkins environment using the code in the specified branch<br />
+**What do you enter:** The GitHub branch of your inf_deploy_jenkins git repository to use. If this is your first time running inf_deploy, leave it as `master`<br />
+**Purpose:** inf_deploy will create a Jenkins environment using the code in the specified branch<br />
 **Examples:** `master`, `dev`<br />
 
 **Parameter:** PlatformBranch<br />
-**What do you enter:** The GitHub branch of your opendelivery_platform git repository to use. If this is your first time running OpenDelivery, leave it as `master`<br />
-**Purpose:** Opendelivery will use the specified branch when running the platform<br />
+**What do you enter:** The GitHub branch of your inf_deploy git repository to use. If this is your first time running inf_deploy, leave it as `master`<br />
+**Purpose:** inf_deploy will use the specified branch when running the platform<br />
 **Examples:** `master`, `dev`<br />
 
 **Parameter:** PlatformBranch<br />
-**What do you enter:** The GitHub branch of your opendelivery_platform git repository to use. If this is your first time running OpenDelivery, leave it as `master`<br />
-**Purpose:** OpenDelivery will use the specified branch when running the platform<br />
+**What do you enter:** The GitHub branch of your inf_deploy git repository to use. If this is your first time running inf_deploy, leave it as `master`<br />
+**Purpose:** inf_deploy will use the specified branch when running the platform<br />
 **Examples:** `master`, `dev`<br />
  
 **Parameter:** SDBDomain<br />
-**What do you enter:** The name of the SimpleDB domain to create. If this is your first time running OpenDelivery, leave it as `jenkins`<br />
-**Purpose:** OpenDelivery will create an AWS SimpleDB domain for containing the pipeline configuration and metadata<br />
+**What do you enter:** The name of the SimpleDB domain to create. If this is your first time running inf_deploy, leave it as `jenkins`<br />
+**Purpose:** inf_deploy will create an AWS SimpleDB domain for containing the pipeline configuration and metadata<br />
 **Examples:** `jenkins`, `jenkins1`<br />
 
 **Parameter:** SDBDomain<br />
-**What do you enter:** The name of the SimpleDB domain to create. If this is your first time running OpenDelivery, leave it as `jenkins`<br />
-**Purpose:** OpenDelivery will create an AWS SimpleDB domain for containing the pipeline configuration and metadata<br />
+**What do you enter:** The name of the SimpleDB domain to create. If this is your first time running inf_deploy, leave it as `jenkins`<br />
+**Purpose:** inf_deploy will create an AWS SimpleDB domain for containing the pipeline configuration and metadata<br />
 **Examples:** `jenkins`, `jenkins1`<br />
 
 **Parameter:** SDBFile<br />
-**What do you enter:** The name of the file to load SimpleDB with. If this is your first time running OpenDelivery, leave it as `platform.json`. This file is in the `opendelivery_platform/config/` directory of your forked OpenDelivery repository<br />
-**Purpose:** OpenDelivery will load your SimpleDB domain with specific configuration, detailed to your particular organization/company<br />
+**What do you enter:** The name of the file to load SimpleDB with. If this is your first time running inf_deploy, leave it as `platform.json`. This file is in the `inf_deploy/config/` directory of your forked inf_deploy repository<br />
+**Purpose:** inf_deploy will load your SimpleDB domain with specific configuration, detailed to your particular organization/company<br />
 **Examples:** `platform.json`, `test.json`<br />
 
 ### Step 9: Go to the Jenkins Dashboard
@@ -119,7 +119,7 @@ Enter in a new Password and then click `save` at the bottom.
 * Click *Build* on the `StartDeliveryPipeline` job. Fill in the Parameters:<br />
 
 **STACK_NAME:** This is used across the CD Pipeline for storing and retrieving values for the Target Environment CloudFormation stack using SimpleDB<br />
-What you should enter for *testing*: **OpenDelivery**<br />
+What you should enter for *testing*: **inf_deploy**<br />
 
 **deployToProduction:** Used for deciding whether the stack should be created with production keypair or development keypair. If you leave it unchecked, the stack will be created using development.pem.<br />
 What you should enter for *testing*: **Leave it unchecked**<br />
