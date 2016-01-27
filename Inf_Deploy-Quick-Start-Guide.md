@@ -31,7 +31,7 @@ For a screencast walkthrough of these steps, go to [Inf_Deploy Platform Quick St
 
 ## Step 6: Push Chef cookbooks and roles into Hosted Chef
 * Use knife to push the chef cookbooks from `Inf_deploy/chef/` up to Hosted Chef.
-* `cd Inf_deploy/chef/cookbooks && knife cookbook upload *`
+* `cd inf_deploy/chef/cookbooks && knife cookbook upload *`
 
 ### Step 7: Create a S3 bucket
 * Run this [template](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#cstack=sn~PlatformSetup|turl~https://s3-us-west-2.amazonaws.com/inf-deploy/templates/jenkins.linux.template) from the CloudFormation console and walk through the CloudFormation wizard. The parameters and usage instructions are described below.
