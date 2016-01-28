@@ -1,5 +1,3 @@
-For a screencast walkthrough of these steps, go to [Inf_Deploy Platform Quick Start Guide](http://youtu.be/z9VkLlzz8RU)
-
 ### Step 1: Sign up for AWS CloudFormation
 * Go to [AWS CloudFormation](http://aws.amazon.com/cloudformation/) and click the **Sign up now** button. You will then need to follow the wizard and it will setup the AWS cloudformation service. **NOTE: You will be charged  AWS fees for use of any AWS resources.** 
 
@@ -43,7 +41,7 @@ For a screencast walkthrough of these steps, go to [Inf_Deploy Platform Quick St
 * Create a new folder called `cert`
 * Upload the chef validation key that you downloaded from step #3 up to the S3 bucket you created in Step #7. Put the validation key in the `cert` folder
 
-### Step 8: Create a Jenkins environment
+### Step 9: Create a Jenkins environment
 
 Run the `jenkins.linux.template` template.
 
@@ -99,7 +97,7 @@ Run the `jenkins.linux.template` template.
 **Purpose:** inf_deploy will load your SimpleDB domain with specific configuration, detailed to your particular organization/company<br />
 **Examples:** `platform.json`, `test.json`<br />
 
-### Step 9: Go to the Jenkins Dashboard
+### Step 10: Go to the Jenkins Dashboard
 
 Go to the Jenkins dashboard that was created as part of the platform setup. The URL will be listed in the *Outputs* of the CloudFormation stack you created in Step #8
 
@@ -115,7 +113,7 @@ You should then change the admin password by going to `[INSTANCE IP]/jenkins/sec
 
 Enter in a new Password and then click `save` at the bottom.
 
-### Step 10: Run the CD Pipeline
+### Step 11: Run the CD Pipeline
 * Click *Build* on the `StartDeliveryPipeline` job. Fill in the Parameters:<br />
 
 **STACK_NAME:** This is used across the CD Pipeline for storing and retrieving values for the Target Environment CloudFormation stack using SimpleDB<br />
